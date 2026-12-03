@@ -48,7 +48,10 @@ export type UnifiedMode = 'leaves' | 'animal' | 'landscape';
 // 實體鏡頭方向與鏡像校正參數（支援 0 / 90 / -90，方便現場微調）
 // 0 = 鏡頭橫放平擺（一般狀態）；90 / -90 = 鏡頭實體側轉 90 度安裝時使用
 // ─────────────────────────────────────────────────────────────
-export const CAMERA_ROTATION: CameraRotationDeg = 0;
+// 網址加 &cam=90 或 &cam=-90 設定鏡頭側轉角度；畫面上下顛倒就換另一個。沒帶就是 0（橫放）
+const CAM_PARAM = Number(new URLSearchParams(window.location.search).get('cam'));
+export const CAMERA_ROTATION: CameraRotationDeg =
+  CAM_PARAM === 90 ? 90 : CAM_PARAM === -90 || CAM_PARAM === 270 ? -90 : 0;
 export const MIRROR_VIDEO = true;
 
 // 網址加 &debug 時，撥葉子畫面顯示每隻手被認到的位置（圓點）和每株植物的觸發範圍（細框）
